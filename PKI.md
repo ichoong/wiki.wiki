@@ -77,62 +77,62 @@ extnValue   OCTET STRING
 
    - 예제 
 
---------------------------------------------------------------------
--- PKCS #10 Certificate request.
---------------------------------------------------------------------
-CertificationRequestInfo ::= SEQUENCE 
-{
-   version                 CertificationRequestInfoVersion,
-   subject                 Name,
-   subjectPublicKeyInfo    SubjectPublicKeyInfo,
-   attributes              [0] IMPLICIT Attributes
-}
+`--------------------------------------------------------------------`
+`-- PKCS #10 Certificate request.`
+`--------------------------------------------------------------------`
+`CertificationRequestInfo ::= SEQUENCE `
+`{`
+   `version                 CertificationRequestInfoVersion,`
+   `subject                 Name,`
+   `subjectPublicKeyInfo    SubjectPublicKeyInfo,`
+   `attributes              [0] IMPLICIT Attributes`
+`}`
 
---------------------------------------------------------------------
--- Version number.
---------------------------------------------------------------------
-CertificationRequestInfoVersion ::= INTEGER
+`--------------------------------------------------------------------`
+`-- Version number.`
+`--------------------------------------------------------------------`
+`CertificationRequestInfoVersion ::= INTEGER`
 	
---------------------------------------------------------------------
--- Subject distinguished name (DN).
---------------------------------------------------------------------
-Name ::= SEQUENCE OF RelativeDistinguishedName
+`--------------------------------------------------------------------`
+`-- Subject distinguished name (DN).`
+`--------------------------------------------------------------------`
+`Name ::= SEQUENCE OF RelativeDistinguishedName`
 	
-RelativeDistinguishedName ::= SET OF AttributeTypeValue
+`RelativeDistinguishedName ::= SET OF AttributeTypeValue`
 	
-AttributeTypeValue ::= SEQUENCE 
-{
-   type               OBJECT IDENTIFIER,
-   value              ANY 
-}
+`AttributeTypeValue ::= SEQUENCE `
+`{`
+   `type               OBJECT IDENTIFIER,`
+   `value              ANY `
+`}`
 	
---------------------------------------------------------------------
--- Public key information.
---------------------------------------------------------------------
-SubjectPublicKeyInfo ::= SEQUENCE 
-{
-   algorithm           AlgorithmIdentifier,
-   subjectPublicKey    BITSTRING
-}
+`--------------------------------------------------------------------`
+`-- Public key information.`
+`--------------------------------------------------------------------`
+`SubjectPublicKeyInfo ::= SEQUENCE `
+`{`
+   `algorithm           AlgorithmIdentifier,`
+   `subjectPublicKey    BITSTRING`
+`}`
 	
-AlgorithmIdentifier ::= SEQUENCE 
-{
-  algorithm           OBJECT IDENTIFIER,
-  parameters          ANY OPTIONAL    
-} 
+`AlgorithmIdentifier ::= SEQUENCE `
+`{`
+  `algorithm           OBJECT IDENTIFIER,`
+  `parameters          ANY OPTIONAL    `
+`} `
 	
---------------------------------------------------------------------
--- Attributes.
---------------------------------------------------------------------
-Attributes ::= SET OF Attribute
+`--------------------------------------------------------------------`
+`-- Attributes.`
+`--------------------------------------------------------------------`
+`Attributes ::= SET OF Attribute`
 	
-Attribute ::= SEQUENCE 
-{
-   type               OBJECT IDENTIFIER,
-   values             AttributeSetValue
-}
+`Attribute ::= SEQUENCE `
+`{`
+   `type               OBJECT IDENTIFIER,`
+   `values             AttributeSetValue`
+`}`
 	
-AttributeSetValue ::= SET OF ANY
+`AttributeSetValue ::= SET OF ANY`
 	
 
 
