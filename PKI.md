@@ -16,56 +16,56 @@ X.509
 
    - 아래는 ASN.1으로 표현된 X.509 Certificate 규격 
 
-`   Certificate  ::=  SEQUENCE  {`
-`tbsCertificate       TBSCertificate,`
-`signatureAlgorithm   AlgorithmIdentifier,`
-`signatureValue       BIT STRING  }`
+```````   Certificate  ::=  SEQUENCE  {```````
+```````tbsCertificate       TBSCertificate,```````
+```````signatureAlgorithm   AlgorithmIdentifier,```````
+```````signatureValue       BIT STRING  }```````
 
-   `TBSCertificate  ::=  SEQUENCE  {`
-`version         [0]  EXPLICIT Version DEFAULT v1,`
-`serialNumber         CertificateSerialNumber,`
-`signature            AlgorithmIdentifier,`
-`issuer               Name,`
-`validity             Validity,`
-`subject              Name,`
-`subjectPublicKeyInfo SubjectPublicKeyInfo,`
-`issuerUniqueID  [1]  IMPLICIT UniqueIdentifier OPTIONAL,`
- `-- If present, version MUST be v2 or v3`
-`subjectUniqueID [2]  IMPLICIT UniqueIdentifier OPTIONAL,`
- `-- If present, version MUST be v2 or v3`
-`extensions      [3]  EXPLICIT Extensions OPTIONAL`
- `-- If present, version MUST be v3`
-`}`
+   ```````TBSCertificate  ::=  SEQUENCE  {```````
+```````version         [0]  EXPLICIT Version DEFAULT v1,```````
+```````serialNumber         CertificateSerialNumber,```````
+```````signature            AlgorithmIdentifier,```````
+```````issuer               Name,```````
+```````validity             Validity,```````
+```````subject              Name,```````
+```````subjectPublicKeyInfo SubjectPublicKeyInfo,```````
+```````issuerUniqueID  [1]  IMPLICIT UniqueIdentifier OPTIONAL,```````
+ ```````-- If present, version MUST be v2 or v3```````
+```````subjectUniqueID [2]  IMPLICIT UniqueIdentifier OPTIONAL,```````
+ ```````-- If present, version MUST be v2 or v3```````
+```````extensions      [3]  EXPLICIT Extensions OPTIONAL```````
+ ```````-- If present, version MUST be v3```````
+```````}```````
 
 
-   `Version  ::=  INTEGER  {  v1(0), v2(1), v3(2)  }`
+   ```````Version  ::=  INTEGER  {  v1(0), v2(1), v3(2)  }```````
 
-   `CertificateSerialNumber  ::=  INTEGER`
+   ```````CertificateSerialNumber  ::=  INTEGER```````
 
-   `Validity ::= SEQUENCE {`
-`notBefore      Time,`
-`notAfter       Time }`
+   ```````Validity ::= SEQUENCE {```````
+```````notBefore      Time,```````
+```````notAfter       Time }```````
 
-   `Time ::= CHOICE {`
-`utcTime        UTCTime,`
-`generalTime    GeneralizedTime }`
+   ```````Time ::= CHOICE {```````
+```````utcTime        UTCTime,```````
+```````generalTime    GeneralizedTime }```````
 
-   `UniqueIdentifier  ::=  BIT STRING`
+   ```````UniqueIdentifier  ::=  BIT STRING```````
 
-   `SubjectPublicKeyInfo  ::=  SEQUENCE  {`
-`algorithm            AlgorithmIdentifier,`
-`subjectPublicKey     BIT STRING  }`
+   ```````SubjectPublicKeyInfo  ::=  SEQUENCE  {```````
+```````algorithm            AlgorithmIdentifier,```````
+```````subjectPublicKey     BIT STRING  }```````
 
-   `Extensions  ::=  SEQUENCE SIZE (1..MAX) OF Extension`
+   ```````Extensions  ::=  SEQUENCE SIZE (1..MAX) OF Extension```````
 
-   `Extension  ::=  SEQUENCE  {`
-`extnID      OBJECT IDENTIFIER,`
-`critical    BOOLEAN DEFAULT FALSE,`
-`extnValue   OCTET STRING`
-`-- contains the DER encoding of an ASN.1 value`
-`-- corresponding to the extension type identified`
-`-- by extnID`
-`}`
+   ```````Extension  ::=  SEQUENCE  {```````
+```````extnID      OBJECT IDENTIFIER,```````
+```````critical    BOOLEAN DEFAULT FALSE,```````
+```````extnValue   OCTET STRING```````
+```````-- contains the DER encoding of an ASN.1 value```````
+```````-- corresponding to the extension type identified```````
+```````-- by extnID```````
+```````}```````
 
 
 * === === ASN.1  === ===
